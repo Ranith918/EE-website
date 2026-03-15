@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiggy LTO — Warangal Consumer Study</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ── PALETTE ── */
+:root {
+  --s900:#1b2636; --s800:#22334a; --s700:#2c4260; --s600:#3a5578;
+  --s500:#4e6d92; --s400:#6b8db0; --s300:#96b2cc; --s200:#c4d6e8;
+  --s100:#e8f0f8; --s050:#f4f8fc;
+  --w200:#e8dcc8; --w150:#f0e8d8; --w100:#f5f0e6; --w050:#faf7f2;
+  --gold:#c9963a; --goldlt:#f5e8d0; --goldmd:#d9aa58;
+  --rose:#8b4a5c; --roselt:#f5e0e8;
+  --sage:#4a6b58; --sagelt:#ddeee5;
+  --bg:var(--w050);
+  --ink:var(--s900); --ink2:var(--s700); --ink3:var(--s500);
+  --bd:rgba(34,51,74,.1); --bd2:rgba(34,51,74,.18);
+  --r:10px; --rlg:18px;
+  --sh:0 2px 20px rgba(27,38,54,.08);
+  --sh2:0 8px 40px rgba(27,38,54,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;font-size:15px;line-height:1.65;min-height:100vh}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:var(--s900);
+  height:54px;
+  display:flex;align-items:stretch;
+  padding:0 2rem;
+  box-shadow:0 2px 24px rgba(0,0,0,.25);
+}
+.n-brand{
+  display:flex;align-items:center;gap:9px;
+  padding-right:1.5rem;
+  border-right:.5px solid rgba(255,255,255,.08);
+  margin-right:.5rem;
+  flex-shrink:0;cursor:pointer;
+}
+.n-brand-dot{width:7px;height:7px;background:var(--gold);border-radius:50%}
+.n-brand-name{font-family:'DM Serif Display',serif;font-size:15px;color:#fff;white-space:nowrap}
+.n-tabs{display:flex;align-items:stretch;flex:1;overflow-x:auto;scrollbar-width:none}
+.n-tabs::-webkit-scrollbar{display:none}
+.n-tab{
+  display:flex;align-items:center;gap:6px;
+  padding:0 15px;height:54px;
+  font-size:12.5px;font-weight:500;
+  color:rgba(255,255,255,.45);
+  border:none;background:none;cursor:pointer;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;transition:all .18s;
+}
+.n-tab:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.04)}
+.n-tab.on{color:#fff;border-bottom-color:var(--gold);background:rgba(255,255,255,.06)}
+.n-tab-n{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.25)}
+
+/* ── VIEWS ── */
+#app{padding-top:54px;min-height:100vh}
+.view{display:none}
+.view.on{display:block}
+
+/* ── HERO / HOME ── */
+#v-home{
+  min-height:calc(100vh - 54px);
+  background:var(--s800);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:72px 10%;
+}
+.hbg1{position:absolute;top:-140px;right:-80px;width:580px;height:580px;border-radius:50%;background:radial-gradient(circle,rgba(78,109,146,.32) 0%,transparent 65%);pointer-events:none}
+.hbg2{position:absolute;bottom:-100px;left:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(201,150,58,.1) 0%,transparent 65%);pointer-events:none}
+.hdots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.032) 1.5px,transparent 1.5px);background-size:34px 34px}
+.h-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.h-pill{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--goldmd);background:rgba(201,150,58,.14);border:.5px solid rgba(201,150,58,.3);padding:5px 14px;border-radius:20px}
+.h-yr{font-size:12px;color:rgba(255,255,255,.28);letter-spacing:.04em}
+.h-title{font-family:'DM Serif Display',serif;font-size:clamp(2.4rem,4.2vw,3.8rem);color:#fff;line-height:1.1;max-width:820px;margin-bottom:20px;letter-spacing:-.02em}
+.h-title em{color:var(--s300);font-style:italic}
+.h-rq{max-width:560px;margin-bottom:46px;padding:15px 19px;background:rgba(255,255,255,.06);border-left:2px solid var(--gold);border-radius:0 var(--r) var(--r) 0}
+.h-rq-l{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--goldmd);margin-bottom:6px}
+.h-rq-t{font-size:14px;color:rgba(255,255,255,.65);line-height:1.65}
+.stats-row{display:flex;flex-wrap:wrap;gap:13px;margin-bottom:42px}
+.stat{background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.11);border-radius:var(--rlg);padding:16px 22px;min-width:120px;position:relative;overflow:hidden;transition:background .2s;cursor:default}
+.stat:hover{background:rgba(255,255,255,.1)}
+.stat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.sa::after{background:var(--gold)}.sb::after{background:var(--s300)}.sc::after{background:var(--s400)}.sd::after{background:var(--goldmd)}.se::after{background:rgba(255,255,255,.35)}
+.stat-n{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:600;color:#fff;display:block;line-height:1}
+.stat-l{font-size:11px;color:rgba(255,255,255,.38);margin-top:5px;font-weight:500}
+.h-hint{font-size:12px;color:rgba(255,255,255,.25);display:flex;align-items:center;gap:9px;margin-top:4px}
+.h-line{width:32px;height:.5px;background:rgba(255,255,255,.2)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:13px}
+.hcard{background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.1);border-radius:var(--rlg);padding:1.4rem;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.hcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .2s}
+.hcard:hover{background:rgba(255,255,255,.1);transform:translateY(-3px);box-shadow:0 10px 34px rgba(0,0,0,.22)}
+.hcard:hover::before{opacity:1}
+.hc-a::before{background:var(--gold)}.hc-b::before{background:var(--s300)}.hc-c::before{background:var(--s400)}.hc-d::before{background:var(--goldmd)}.hc-e::before{background:var(--sage)}.hc-f::before{background:var(--rose)}
+.hcard-ico{font-size:22px;margin-bottom:10px;display:block}
+.hcard-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:4px}
+.hcard-desc{font-size:12px;color:rgba(255,255,255,.44);line-height:1.5;margin-bottom:12px}
+.hcard-go{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.3);transition:color .2s}
+.hcard:hover .hcard-go{color:rgba(255,255,255,.75)}
+
+/* ── INNER PAGE SHELL ── */
+.inner{max-width:1080px;margin:0 auto;padding:52px 2.5rem 80px}
+.pg-eye{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.pg-title{font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--s800);line-height:1.15;margin-bottom:10px;letter-spacing:-.01em}
+.pg-lead{font-size:15px;color:var(--ink2);max-width:660px;line-height:1.72;margin-bottom:2.4rem}
+.rule{height:.5px;background:var(--bd);margin:2rem 0}
+
+/* ── PROSE ── */
+.prose{font-size:14px;color:var(--ink2);line-height:1.78}
+.prose p{margin-bottom:.9rem}
+.sec2{font-family:'DM Serif Display',serif;font-size:1.45rem;color:var(--s800);margin:1.8rem 0 .65rem}
+
+/* ── CALLOUTS ── */
+.co{border-radius:0 var(--r) var(--r) 0;padding:13px 17px;margin:1.3rem 0;font-size:13.5px;line-height:1.68;border-left:3px solid var(--s500);background:var(--s050);color:var(--ink2)}
+.co strong{font-size:9.5px;text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:4px;color:var(--s600)}
+.co.gd{border-left-color:var(--gold);background:var(--goldlt)}.co.gd strong{color:var(--gold)}
+.co.rs{border-left-color:var(--rose);background:var(--roselt)}.co.rs strong{color:var(--rose)}
+.co.sg{border-left-color:var(--sage);background:var(--sagelt)}.co.sg strong{color:var(--sage)}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2rem 0}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:1.2rem 0}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:1.2rem 0}
+@media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* ── WHITE CARD ── */
+.wcard{background:#fff;border:.5px solid var(--bd);border-radius:var(--rlg);padding:1.5rem;box-shadow:var(--sh)}
+.wcard-h{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--s800);margin-bottom:11px}
+
+/* ── METHOD STEPS ── */
+.mstep{background:#fff;border:.5px solid var(--bd);border-radius:var(--rlg);padding:1.4rem;box-shadow:var(--sh);position:relative;overflow:hidden}
+.mstep::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0}
+.ms1::before{background:var(--s500)}.ms2::before{background:var(--gold)}.ms3::before{background:var(--sage)}.ms4::before{background:var(--rose)}
+.ms-n{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:600;color:rgba(34,51,74,.15);margin-bottom:10px;line-height:1}
+.ms-t{font-size:14px;font-weight:600;color:var(--s800);margin-bottom:5px}
+.ms-b{font-size:13px;color:var(--ink2);line-height:1.6}
+.badge{display:inline-block;font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:20px;margin-top:10px}
+
+/* ── BAR CHART ── */
+.blist{display:flex;flex-direction:column;gap:8px}
+.brow{display:flex;flex-direction:column;gap:3px}
+.btop{display:flex;justify-content:space-between;font-size:12.5px}
+.bl{color:var(--ink2);font-weight:500}
+.bv{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600}
+.btrack{background:var(--w200);border-radius:4px;height:9px;overflow:hidden}
+.bfill{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+
+/* ── TERMS ── */
+.tlist{display:flex;flex-direction:column;gap:8px}
+.term{background:var(--w050);border:.5px solid var(--bd);border-radius:var(--r);padding:10px 13px;font-size:13px;line-height:1.55}
+.term strong{font-size:10px;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:3px}
+
+/* ── KPI ROW ── */
+.krow{display:flex;flex-wrap:wrap;gap:12px;margin:1.5rem 0}
+.kpi{flex:1;min-width:130px;background:var(--s800);border-radius:var(--rlg);padding:1.2rem;text-align:center}
+.kpi-v{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:600;color:#fff;display:block;margin-bottom:4px}
+.kpi-l{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4)}
+.kpi.kgold{background:var(--gold)}.kpi.ksage{background:var(--sage)}.kpi.krose{background:var(--rose)}
+
+/* ── PED SEGMENT CARDS ── */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.3rem}
+@media(max-width:660px){.sgrid{grid-template-columns:1fr 1fr}}
+.sc{background:#fff;border:.5px solid var(--bd);border-radius:var(--rlg);padding:1.2rem;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
+.sc:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.sc.on{background:var(--s800);border-color:var(--s700);box-shadow:var(--sh2)}
+.sc.on .sc-l{color:rgba(255,255,255,.45)}
+.sc-v{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:600;line-height:1;margin-bottom:5px}
+.sc-l{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.sc-panel{display:none;background:var(--s800);border-radius:var(--rlg);padding:1.4rem;margin-bottom:1.3rem;color:rgba(255,255,255,.72);font-size:13.5px;line-height:1.7;box-shadow:var(--sh2)}
+.sc-panel.on{display:block;animation:fi .22s ease}
+.sc-panel strong{color:#fff}
+
+/* ── PED BARS ── */
+.ped-wrap{background:#fff;border:.5px solid var(--bd);border-radius:var(--rlg);padding:1.6rem;box-shadow:var(--sh)}
+.ped-h{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--s800);margin-bottom:3px}
+.ped-s{font-size:12px;color:var(--ink3);margin-bottom:1.4rem}
+.prow{display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:9px;cursor:pointer;transition:all .17s;border:.5px solid transparent}
+.prow:hover{background:var(--w100)}
+.prow.on{background:var(--s050);border-color:var(--bd2)}
+.prow-n{font-size:12.5px;font-weight:600;color:var(--ink);width:148px;flex-shrink:0}
+.prow-bw{flex:1;background:var(--w200);border-radius:5px;height:30px;overflow:hidden}
+.prow-bf{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.prow-bn{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;color:#fff}
+.prow-chip{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;width:52px;text-align:center;flex-shrink:0}
+.pdet{display:none;padding:10px 12px 14px 16px;border-left:2px solid var(--s400);font-size:13px;color:var(--ink2);line-height:1.65}
+.pdet.on{display:block;animation:fi .18s ease}
+
+/* ── YED ── */
+.ygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.1rem}
+@media(max-width:660px){.ygrid{grid-template-columns:1fr 1fr}}
+.ybkt{background:#fff;border:.5px solid var(--bd);border-radius:var(--rlg);padding:1.2rem;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
+.ybkt:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.ybkt.on.neg{background:var(--roselt);border-color:rgba(139,74,92,.3)}
+.ybkt.on.pos{background:var(--s050);border-color:var(--bd2)}
+.ybkt-v{font-family:'JetBrains Mono',monospace;font-size:1.7rem;font-weight:600;line-height:1;margin-bottom:5px}
+.ybkt-r{font-size:10.5px;color:var(--ink3);font-weight:600;margin-bottom:8px}
+.ybkt-b{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px}
+.ybkt-b.neg{background:var(--roselt);color:var(--rose)}
+.ybkt-b.pos{background:var(--s100);color:var(--s600)}
+.ypanel{display:none;background:#fff;border:.5px solid var(--bd);border-radius:var(--rlg);padding:1.4rem;margin-bottom:1.2rem;font-size:13.5px;color:var(--ink2);line-height:1.7;box-shadow:var(--sh)}
+.ypanel.on{display:block;animation:fi .22s ease}
+
+/* ── SURVEY ── */
+.sqcard{background:#fff;border:.5px solid var(--bd);border-radius:var(--rlg);margin-bottom:14px;overflow:hidden;box-shadow:var(--sh);transition:box-shadow .2s}
+.sqcard:hover{box-shadow:var(--sh2)}
+.sqhead{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;cursor:pointer;gap:12px;transition:background .15s}
+.sqhead:hover{background:var(--w100)}
+.sqq{font-size:13.5px;font-weight:600;color:var(--s800);line-height:1.4;flex:1}
+.sqtog{width:26px;height:26px;border-radius:50%;background:var(--s100);color:var(--s600);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;transition:all .2s;flex-shrink:0}
+.sqcard.on .sqtog{background:var(--s700);color:#fff;transform:rotate(45deg)}
+.sqchart{padding:0 20px 14px}
+.sqslices{display:flex;flex-direction:column;gap:7px}
+.sqslice{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;cursor:pointer;transition:all .17s;border:.5px solid transparent}
+.sqslice:hover{background:var(--w100)}
+.sqslice.on{background:var(--s050);border-color:var(--bd2)}
+.sqslice-l{font-size:12.5px;font-weight:500;color:var(--ink2);width:165px;flex-shrink:0;line-height:1.3}
+.sqbw{flex:1;background:var(--w200);border-radius:3px;height:10px;overflow:hidden}
+.sqbf{height:100%;border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.sqpct{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;width:48px;text-align:right;flex-shrink:0}
+.sqdet{background:var(--s050);border-radius:8px;padding:10px 12px;margin-top:6px;font-size:12.5px;color:var(--ink2);line-height:1.6;display:none}
+.sqslice.on .sqdet{display:block;animation:fi .18s ease}
+.sqhint{font-size:11.5px;color:var(--ink3);padding:0 20px 11px;font-style:italic}
+.sqanalysis{display:none;padding:14px 20px 16px;border-top:.5px solid var(--bd);background:var(--w100);font-size:13px;color:var(--ink2);line-height:1.7}
+.sqcard.on .sqanalysis{display:block;animation:fi .2s ease}
+
+/* ── RESTAURANT PHOTOS ── */
+.rpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:2rem}
+.rpcard{background:#fff;border:.5px solid var(--bd);border-radius:var(--rlg);overflow:hidden;box-shadow:var(--sh);transition:all .22s}
+.rpcard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.rpimg{height:175px;overflow:hidden;background:var(--w200);position:relative}
+.rpimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.rpcard:hover .rpimg img{transform:scale(1.04)}
+.rpfb{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13px;color:var(--ink3)}
+.rpnb{position:absolute;bottom:10px;left:10px;background:rgba(27,38,54,.85);color:#fff;font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.05em;backdrop-filter:blur(4px)}
+.rppb{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;color:#fff}
+.rpbody{padding:13px 16px}
+.rptitle{font-size:14px;font-weight:700;color:var(--s800);margin-bottom:2px}
+.rploc{font-size:11.5px;color:var(--ink3);margin-bottom:9px}
+.rptags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.rptag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px}
+.rpnote{font-size:12.5px;color:var(--ink2);line-height:1.55}
+
+/* ── REST TABLE ── */
+.rtable{width:100%;border-collapse:collapse;font-size:13px;margin:1.4rem 0}
+.rtable th{background:var(--s800);color:#fff;padding:11px 14px;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-align:left}
+.rtable th:first-child{border-radius:var(--r) 0 0 0}
+.rtable th:last-child{border-radius:0 var(--r) 0 0}
+.rtable td{padding:11px 14px;border-bottom:.5px solid var(--bd)}
+.rtable tr.dr{cursor:pointer;transition:background .14s}
+.rtable tr.dr:hover{background:var(--w100)}
+.rtable tr.dr.on{background:var(--s050)}
+.rdetrow{display:none}.rdetrow.on{display:table-row}
+.rdetcell{padding:0 14px 13px!important;border-bottom:.5px solid var(--bd)!important}
+.rdetinner{background:#fff;border-radius:var(--r);padding:13px 16px;font-size:13px;line-height:1.65;color:var(--ink2);border:.5px solid var(--bd)}
+
+/* ── CHI ── */
+.chiitem{background:#fff;border:.5px solid var(--bd);border-radius:var(--rlg);margin-bottom:11px;overflow:hidden;box-shadow:var(--sh)}
+.chihead{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;cursor:pointer;transition:background .15s}
+.chihead:hover{background:var(--w050)}
+.chileft{display:flex;align-items:center;gap:12px}
+.chinum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.chititle{font-size:14px;font-weight:600;color:var(--s800)}
+.chibadge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.chichev{font-size:10px;color:var(--ink3);transition:transform .2s}
+.chiitem.on .chichev{transform:rotate(180deg)}
+.chibody{display:none;padding:0 20px 18px;border-top:.5px solid var(--bd);font-size:13.5px;color:var(--ink2);line-height:1.7}
+.chiitem.on .chibody{display:block;animation:fi .2s ease}
+.chiform{background:var(--s050);border-radius:9px;padding:11px 15px;font-family:'JetBrains Mono',monospace;font-size:13px;margin:12px 0;color:var(--s700)}
+.verdict{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:9px;font-weight:700;font-size:13px;margin-top:8px}
+.vrej{background:var(--roselt);color:var(--rose)}
+.vfail{background:var(--goldlt);color:var(--gold)}
+
+/* ── CONCLUSION ── */
+.concbanner{background:var(--s800);border-radius:var(--rlg);padding:2.8rem 3rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.concbanner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 40%,rgba(78,109,146,.38) 0%,transparent 55%);pointer-events:none}
+.concbanner h2{font-family:'DM Serif Display',serif;font-size:1.9rem;font-style:italic;color:#fff;line-height:1.28;margin-bottom:1rem;position:relative;letter-spacing:-.01em}
+.concbanner p{color:rgba(255,255,255,.58);font-size:14px;line-height:1.7;position:relative}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px;margin:1.5rem 0}
+.fcard{background:#fff;border:.5px solid var(--bd);border-radius:var(--rlg);padding:1.25rem;box-shadow:var(--sh)}
+.fn{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:600;margin-bottom:6px}
+.fd{font-size:13px;color:var(--ink2);line-height:1.5}
+.bigq{font-family:'DM Serif Display',serif;font-size:1.4rem;line-height:1.4;color:var(--s800);font-style:italic;border-left:3px solid var(--gold);padding:1rem 1.6rem;margin:2rem 0;letter-spacing:-.01em}
+
+/* ── FOOTER ── */
+footer{background:var(--s900);padding:28px 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.ft-brand{font-family:'DM Serif Display',serif;font-size:1rem;color:#fff;font-weight:700}
+.ft-meta{font-size:11.5px;color:rgba(255,255,255,.3)}
+
+/* ── ANIMATION ── */
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.view.on{animation:fi .28s ease}
+
+/* ── MOBILE ── */
+#mob{display:none;position:fixed;top:14px;right:14px;z-index:1000;background:var(--s800);color:#fff;border:none;border-radius:8px;width:38px;height:38px;font-size:16px;cursor:pointer;align-items:center;justify-content:center}
+#mobnav{display:none;position:fixed;top:54px;left:0;right:0;z-index:998;background:var(--s900);padding:12px;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.mobtab{padding:10px 16px;font-size:13px;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;border-radius:var(--r);transition:all .15s;border:none;background:none;text-align:left;width:100%}
+.mobtab:hover,.mobtab.on{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:760px){
+  #mob{display:flex}
+  .n-tabs{display:none}
+  #v-home{padding:72px 20px 60px}
+  .h-title{font-size:2.2rem}
+  .inner{padding:40px 16px 64px}
+  footer{padding:22px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <div class="n-brand" onclick="goTo('home')">
+    <div class="n-brand-dot"></div>
+    <div class="n-brand-name">Swiggy LTO Study</div>
+  </div>
+  <div class="n-tabs">
+    <button class="n-tab on" id="tab-home"     onclick="goTo('home')">     <span>◆</span> Overview</button>
+    <button class="n-tab"    id="tab-intro"     onclick="goTo('intro')">    <span class="n-tab-n">01</span> Introduction</button>
+    <button class="n-tab"    id="tab-method"    onclick="goTo('method')">   <span class="n-tab-n">02</span> Methodology</button>
+    <button class="n-tab"    id="tab-ped"       onclick="goTo('ped')">      <span class="n-tab-n">03</span> PED Analysis</button>
+    <button class="n-tab"    id="tab-yed"       onclick="goTo('yed')">      <span class="n-tab-n">04</span> YED Analysis</button>
+    <button class="n-tab"    id="tab-survey"    onclick="goTo('survey')">   <span class="n-tab-n">05</span> Survey Results</button>
+    <button class="n-tab"    id="tab-rest"      onclick="goTo('rest')">     <span class="n-tab-n">06</span> Restaurants</button>
+    <button class="n-tab"    id="tab-chi"       onclick="goTo('chi')">      <span class="n-tab-n">07</span> Chi-Square</button>
+    <button class="n-tab"    id="tab-conc"      onclick="goTo('conc')">     <span class="n-tab-n">08</span> Conclusion</button>
+  </div>
+</nav>
+
+<button id="mob" onclick="toggleMob()">☰</button>
+<div id="mobnav">
+  <button class="mobtab" onclick="goTo('home');toggleMob()">◆ Overview</button>
+  <button class="mobtab" onclick="goTo('intro');toggleMob()">01 Introduction</button>
+  <button class="mobtab" onclick="goTo('method');toggleMob()">02 Methodology</button>
+  <button class="mobtab" onclick="goTo('ped');toggleMob()">03 PED Analysis</button>
+  <button class="mobtab" onclick="goTo('yed');toggleMob()">04 YED Analysis</button>
+  <button class="mobtab" onclick="goTo('survey');toggleMob()">05 Survey Results</button>
+  <button class="mobtab" onclick="goTo('rest');toggleMob()">06 Restaurants</button>
+  <button class="mobtab" onclick="goTo('chi');toggleMob()">07 Chi-Square</button>
+  <button class="mobtab" onclick="goTo('conc');toggleMob()">08 Conclusion</button>
+</div>
+
+<!-- ═══ APP ═══ -->
+<div id="app">
+
+<!-- HOME -->
+<div class="view on" id="v-home">
+<div class="hbg1"></div><div class="hbg2"></div><div class="hdots"></div>
+<div class="h-eyebrow">
+  <span class="h-pill">IB Economics · Extended Essay</span>
+  <span class="h-yr">Warangal, Telangana · India · 2026</span>
+</div>
+<h1 class="h-title">How do <em>limited-time offers</em><br>reshape consumer behavior on Swiggy?</h1>
+<div class="h-rq">
+  <div class="h-rq-l">Research Question</div>
+  <div class="h-rq-t">How do limited-time offers affect consumer purchasing behavior on Swiggy in Warangal, Telangana, India?</div>
+</div>
+<div class="stats-row">
+  <div class="stat sa"><span class="stat-n" data-to="2.14" data-dec="2">0</span><div class="stat-l">Overall PED</div></div>
+  <div class="stat sb"><span class="stat-n" data-to="53.5" data-dec="1" data-sfx="%">0</span><div class="stat-l">Increased orders</div></div>
+  <div class="stat sc"><span class="stat-n" data-to="114" data-dec="0">0</span><div class="stat-l">Survey respondents</div></div>
+  <div class="stat sd"><span class="stat-n" data-to="8" data-dec="0">0</span><div class="stat-l">Restaurants interviewed</div></div>
+  <div class="stat se"><span class="stat-n" data-to="55.3" data-dec="1" data-sfx="%">0</span><div class="stat-l">ISR rate</div></div>
+</div>
+<div class="h-hint"><div class="h-line"></div>Click any section card to explore the full research</div>
+<div class="card-grid" style="margin-top:1.5rem">
+  <div class="hcard hc-a" onclick="goTo('intro')"><span class="hcard-ico">📖</span><div class="hcard-title">Introduction</div><div class="hcard-desc">Warangal's Tier-2 market, behavioral economics lens, research question & hypothesis</div><div class="hcard-go">Open section →</div></div>
+  <div class="hcard hc-b" onclick="goTo('method')"><span class="hcard-ico">🔬</span><div class="hcard-title">Methodology</div><div class="hcard-desc">Mixed-methods design — survey + 8 restaurant interviews + 5 analytical frameworks</div><div class="hcard-go">Open section →</div></div>
+  <div class="hcard hc-a" onclick="goTo('ped')"><span class="hcard-ico">📊</span><div class="hcard-title">PED Analysis</div><div class="hcard-desc">Click segment cards & restaurant bars to reveal full interview data and elasticity</div><div class="hcard-go">Open section →</div></div>
+  <div class="hcard hc-c" onclick="goTo('yed')"><span class="hcard-ico">📈</span><div class="hcard-title">YED Analysis</div><div class="hcard-desc">The U-shaped income pattern — click each bracket for the behavioral explanation</div><div class="hcard-go">Open section →</div></div>
+  <div class="hcard hc-d" onclick="goTo('survey')"><span class="hcard-ico">📋</span><div class="hcard-title">Survey Results</div><div class="hcard-desc">114 respondents — click each question, then each bar for deep behavioral analysis</div><div class="hcard-go">Open section →</div></div>
+  <div class="hcard hc-e" onclick="goTo('rest')"><span class="hcard-ico">🍽️</span><div class="hcard-title">Restaurant Data</div><div class="hcard-desc">Photos + full interview table — click any row to reveal owner insights & AOV data</div><div class="hcard-go">Open section →</div></div>
+  <div class="hcard hc-b" onclick="goTo('chi')"><span class="hcard-ico">🔢</span><div class="hcard-title">Chi-Square Testing</div><div class="hcard-desc">Step through the maths — does occupation or income predict discount responsiveness?</div><div class="hcard-go">Open section →</div></div>
+  <div class="hcard hc-f" onclick="goTo('conc')"><span class="hcard-ico">✦</span><div class="hcard-title">Conclusion</div><div class="hcard-desc">The fear of missing the offer — full synthesis of all findings</div><div class="hcard-go">Open section →</div></div>
+</div>
+</div>
+
+<!-- INTRODUCTION -->
+<div class="view" id="v-intro">
+<div class="inner">
+  <div class="pg-eye">Section 01</div>
+  <h1 class="pg-title">Introduction</h1>
+  <p class="pg-lead">How Swiggy's limited-time offers operate in a Tier-2 market — and why behavioral economics explains the consumer response far better than standard price theory.</p>
+  <div class="g2">
+    <div class="wcard">
+      <div class="wcard-h">The context</div>
+      <div class="prose">
+        <p>Swiggy has become one of India's leading food delivery platforms, competing fiercely with Zomato through limited-time offers — discounts available only for short windows, such as "30% off for the next 2 hours" or "free delivery before 9PM."</p>
+        <p>Warangal, Telangana's second-largest city with a population exceeding 37 lakh, is experiencing rapid digital adoption. As a Tier-2 city, consumers here are not yet habituated to promotional nudging — making it an ideal natural experiment for measuring genuine behavioral response.</p>
+        <p>Swiggy reported ₹15,227 crore gross order value in FY25. This growth is not organic — it has occurred through aggressive promotional strategies designed to maximise transaction volume, as confirmed directly by restaurant interviews.</p>
+      </div>
+    </div>
+    <div class="wcard">
+      <div class="wcard-h">Behavioral economics lens</div>
+      <div class="tlist">
+        <div class="term"><strong style="color:var(--s600)">Present bias</strong>Consumers disproportionately value immediate rewards over future ones. "Offer ends soon!" collapses the decision window, triggering impulsive System-1 action over deliberate planning.</div>
+        <div class="term"><strong style="color:var(--gold)">Anchoring effect</strong>Repeated 20–30% discounts establish promotional prices as the psychological baseline, making full menu prices feel artificially inflated.</div>
+        <div class="term"><strong style="color:var(--rose)">Loss aversion</strong>The fear of missing a deal motivates purchase even when financial need is absent — most pronounced among higher-income consumers in this study.</div>
+        <div class="term"><strong style="color:var(--sage)">Bounded rationality · Simon (1955)</strong>Students with tight budgets satisfice by taking every available discount, creating structural vulnerability to framed offers.</div>
+      </div>
+    </div>
+  </div>
+  <div class="co"><strong>Research Question</strong>How do limited-time offers affect consumer purchasing behavior on Swiggy in Warangal, Telangana, India?</div>
+  <div class="co gd"><strong>Hypothesis</strong>Swiggy's limited-time offers significantly increase order volume in Warangal, with price-sensitive students exhibiting higher elasticity than employed consumers. Null hypothesis: no statistically significant difference in order volume between offer and non-offer periods.</div>
+  <div style="margin-top:2rem"><button onclick="goTo('method')" style="background:var(--s700);color:#fff;border:none;padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">Next: Methodology →</button></div>
+</div>
+</div>
+
+<!-- METHODOLOGY -->
+<div class="view" id="v-method">
+<div class="inner">
+  <div class="pg-eye">Section 02</div>
+  <h1 class="pg-title">Methodology</h1>
+  <p class="pg-lead">A mixed-methods approach combining quantitative survey data with qualitative restaurant interviews, analyzed through five economic and statistical frameworks.</p>
+  <div class="g2" style="margin-bottom:1.6rem">
+    <div class="mstep ms1"><div class="ms-n">01</div><div class="ms-t">Consumer Survey</div><div class="ms-b">Structured questionnaire via social media and personal networks. 114 responses covering ordering frequency, offer type preferences, income brackets, and platform-switching behavior.</div><span class="badge" style="background:var(--s100);color:var(--s600)">n = 114 respondents</span></div>
+    <div class="mstep ms2"><div class="ms-n">02</div><div class="ms-t">Restaurant Interviews</div><div class="ms-b">Semi-structured interviews with 8 Swiggy-listed restaurants: Palamuru Grill, Fruit Bae, Ratna Hotel, Ashoka, Navaruchulu, Skyla, Aroma, and President Dhaba. Three additional restaurants declined.</div><span class="badge" style="background:var(--goldlt);color:var(--gold)">8 restaurants</span></div>
+    <div class="mstep ms3"><div class="ms-n">03</div><div class="ms-t">Analytical Tools</div><div class="ms-b">PED (price elasticity), YED (income elasticity), ISR (proportion restructuring order timing around offer windows), AOV (Average Order Value), and chi-square statistical testing for demographic predictors.</div><span class="badge" style="background:var(--sagelt);color:var(--sage)">5 frameworks</span></div>
+    <div class="mstep ms4"><div class="ms-n">04</div><div class="ms-t">Acknowledged Limitations</div><div class="ms-b">Convenience sampling introduces self-selection bias. All PED values are stated preference estimates — derived from Yes/No survey responses, not actual transaction data. Price standardised at 25%, the midpoint of Swiggy's 20–30% promotional range.</div><span class="badge" style="background:var(--roselt);color:var(--rose)">Bias acknowledged</span></div>
+  </div>
+  <div class="wcard">
+    <div class="wcard-h">Sample composition — n = 114</div>
+    <div class="g2">
+      <div>
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:10px">By occupation</div>
+        <div class="blist">
+          <div class="brow"><div class="btop"><span class="bl">Employed</span><span class="bv" style="color:var(--s600)">61.4%</span></div><div class="btrack"><div class="bfill" style="width:61.4%;background:var(--s500)"></div></div></div>
+          <div class="brow"><div class="btop"><span class="bl">Student</span><span class="bv" style="color:var(--gold)">26.3%</span></div><div class="btrack"><div class="bfill" style="width:26.3%;background:var(--gold)"></div></div></div>
+          <div class="brow"><div class="btop"><span class="bl">Self-employed</span><span class="bv" style="color:var(--sage)">6.1%</span></div><div class="btrack"><div class="bfill" style="width:6.1%;background:var(--sage)"></div></div></div>
+          <div class="brow"><div class="btop"><span class="bl">Other</span><span class="bv" style="color:var(--ink3)">6.2%</span></div><div class="btrack"><div class="bfill" style="width:6.2%;background:var(--w200)"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:10px">By income bracket</div>
+        <div class="blist">
+          <div class="brow"><div class="btop"><span class="bl">₹20k–₹50k</span><span class="bv" style="color:var(--s600)">32.7%</span></div><div class="btrack"><div class="bfill" style="width:32.7%;background:var(--s500)"></div></div></div>
+          <div class="brow"><div class="btop"><span class="bl">₹50k–₹1L</span><span class="bv" style="color:var(--s400)">23.0%</span></div><div class="btrack"><div class="bfill" style="width:23%;background:var(--s400)"></div></div></div>
+          <div class="brow"><div class="btop"><span class="bl">Below ₹20k</span><span class="bv" style="color:var(--gold)">15.0%</span></div><div class="btrack"><div class="bfill" style="width:15%;background:var(--gold)"></div></div></div>
+          <div class="brow"><div class="btop"><span class="bl">₹1L–₹2L</span><span class="bv" style="color:var(--rose)">14.2%</span></div><div class="btrack"><div class="bfill" style="width:14.2%;background:var(--rose)"></div></div></div>
+          <div class="brow"><div class="btop"><span class="bl">Above ₹2L</span><span class="bv" style="color:var(--sage)">15.0%</span></div><div class="btrack"><div class="bfill" style="width:15%;background:var(--sage)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:2rem;display:flex;gap:10px">
+    <button onclick="goTo('intro')" style="background:transparent;color:var(--s600);border:1px solid var(--bd2);padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">← Introduction</button>
+    <button onclick="goTo('ped')"   style="background:var(--s700);color:#fff;border:none;padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">Next: PED Analysis →</button>
+  </div>
+</div>
+</div>
+
+<!-- PED -->
+<div class="view" id="v-ped">
+<div class="inner">
+  <div class="pg-eye">Section 03 · Interactive</div>
+  <h1 class="pg-title">Price Elasticity of Demand</h1>
+  <p class="pg-lead">Click a segment card to expand its full analysis, then click any restaurant bar to reveal the interview insight behind the numbers.</p>
+  <div class="krow">
+    <div class="kpi"><span class="kpi-v">2.14</span><div class="kpi-l">Overall PED</div></div>
+    <div class="kpi kgold"><span class="kpi-v">3.47</span><div class="kpi-l">Student PED</div></div>
+    <div class="kpi"><span class="kpi-v">1.54</span><div class="kpi-l">Employed PED</div></div>
+    <div class="kpi ksage"><span class="kpi-v">&gt;1</span><div class="kpi-l">All segments elastic</div></div>
+  </div>
+  <div class="co"><strong>Formula</strong>PED = %ΔQd ÷ %ΔP · PED &gt; 1 = elastic demand — consumers are highly responsive to price changes. Every single segment in Warangal exceeds 1, confirming elastic demand throughout this market.</div>
+  <div class="sgrid" id="sgrid"></div>
+  <div id="sc-panel" class="sc-panel"></div>
+  <div class="ped-wrap" style="margin-top:1.3rem">
+    <div class="ped-h">Restaurant PED comparison — click any bar for full interview data</div>
+    <div class="ped-s">Source: Semi-structured interviews · Warangal · February 2026</div>
+    <div id="ped-bars"></div>
+  </div>
+  <div style="margin-top:2rem;display:flex;gap:10px">
+    <button onclick="goTo('method')" style="background:transparent;color:var(--s600);border:1px solid var(--bd2);padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">← Methodology</button>
+    <button onclick="goTo('yed')"    style="background:var(--s700);color:#fff;border:none;padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">Next: YED Analysis →</button>
+  </div>
+</div>
+</div>
+
+<!-- YED -->
+<div class="view" id="v-yed">
+<div class="inner">
+  <div class="pg-eye">Section 04 · Interactive</div>
+  <h1 class="pg-title">Income Elasticity of Demand</h1>
+  <p class="pg-lead">The U-shaped YED pattern challenges standard neoclassical theory. Click each income bracket to understand the consumers behind the numbers and why they respond.</p>
+  <div class="co sg"><strong>Formula</strong>YED = %ΔQd ÷ %ΔY · Here %ΔQ measures the change in the proportion of respondents willing to increase ordering during discount periods across income brackets.</div>
+  <div class="ygrid" id="ygrid"></div>
+  <div id="ypanel" class="ypanel"></div>
+  <div class="co"><strong>The U-shaped pattern</strong>Low-income consumers respond due to budget constraints. Mid-income consumers respond less as financial pressure eases — diminishing marginal utility. High-income consumers respond again, but for behavioral reasons: loss aversion and FOMO engineered by Swiggy's urgency architecture, not financial need.</div>
+  <div style="margin-top:2rem;display:flex;gap:10px">
+    <button onclick="goTo('ped')"    style="background:transparent;color:var(--s600);border:1px solid var(--bd2);padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">← PED Analysis</button>
+    <button onclick="goTo('survey')" style="background:var(--s700);color:#fff;border:none;padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">Next: Survey Results →</button>
+  </div>
+</div>
+</div>
+
+<!-- SURVEY -->
+<div class="view" id="v-survey">
+<div class="inner">
+  <div class="pg-eye">Section 05 · Deep-click exploration</div>
+  <h1 class="pg-title">Survey Results</h1>
+  <p class="pg-lead">114 Warangal consumers across 6 key questions. Click any question card to open it, then click each individual bar to read its specific behavioral economics explanation.</p>
+  <div style="background:var(--s050);border:.5px solid var(--bd2);border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--s600);font-weight:600;margin-bottom:1.4rem">Two levels of exploration: (1) click a question card to open it → (2) click any individual bar to read its behavioral explanation</div>
+  <div id="survey-wrap"></div>
+  <div style="margin-top:2rem;display:flex;gap:10px">
+    <button onclick="goTo('yed')"  style="background:transparent;color:var(--s600);border:1px solid var(--bd2);padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">← YED Analysis</button>
+    <button onclick="goTo('rest')" style="background:var(--s700);color:#fff;border:none;padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">Next: Restaurants →</button>
+  </div>
+</div>
+</div>
+
+<!-- RESTAURANTS -->
+<div class="view" id="v-rest">
+<div class="inner">
+  <div class="pg-eye">Section 06 · Photos + interactive table</div>
+  <h1 class="pg-title">Restaurant Interview Data</h1>
+  <p class="pg-lead">8 Swiggy-listed restaurants across Warangal. Photo gallery for 4 of them below, then the full data table — click any row to reveal order volumes, AOV data, and owner insights.</p>
+  <h2 class="sec2" style="margin-top:0">Photo gallery — 4 of 8 interviewed restaurants</h2>
+  <div class="rpgrid">
+    <div class="rpcard">
+      <div class="rpimg"><img src="https://www.palamurugrill.com/wp-content/uploads/2023/08/warangal.jpg" onerror="this.style.display='none';this.parentElement.querySelector('.rpfb').style.display='flex'" alt="Palamuru Grill"><div class="rpfb"><span style="font-size:28px">🍽️</span>Palamuru Grill</div><div class="rpnb">PALAMURU GRILL</div><div class="rppb" style="background:var(--s500)">PED 1.0</div></div>
+      <div class="rpbody"><div class="rptitle">Palamuru Grill</div><div class="rploc">Orugallu Complex, Subedari, Warangal</div><div class="rptags"><span class="rptag" style="background:var(--s100);color:var(--s600)">Inelastic</span><span class="rptag" style="background:var(--w200);color:var(--ink3)">80→88 orders</span></div><div class="rpnote">Legacy brand. Key interview finding: Swiggy prices exceed dine-in prices due to commission rates — revealing information asymmetry in the market.</div></div>
+    </div>
+    <div class="rpcard">
+      <div class="rpimg"><img src="https://www.palamurugrill.com/wp-content/uploads/2023/03/gallery-3.jpg" onerror="this.style.display='none';this.parentElement.querySelector('.rpfb').style.display='flex'" alt="Palamuru Grill food"><div class="rpfb"><span style="font-size:28px">🥗</span>Palamuru Grill</div><div class="rpnb">SIGNATURE DISHES</div><div class="rppb" style="background:var(--gold)">Food</div></div>
+      <div class="rpbody"><div class="rptitle">Palamuru Grill — Cuisine</div><div class="rploc">Authentic Telangana & Andhra · 4.1★ · 7,600+ reviews</div><div class="rptags"><span class="rptag" style="background:var(--goldlt);color:var(--gold)">Grills</span><span class="rptag" style="background:var(--goldlt);color:var(--gold)">Biryani</span><span class="rptag" style="background:var(--goldlt);color:var(--gold)">Kebabs</span></div><div class="rpnote">Must-try: pottelu paya, natu kodi fry, pot biryani. Known for authentic Andhra spice levels and live kitchen preparation.</div></div>
+    </div>
+    <div class="rpcard">
+      <div class="rpimg" style="background:var(--s800)"><img src="https://b.zmtcdn.com/data/pictures/chains/3/20393/aa56ea4b0e16a96bb59b8b9e8f0db89e.jpg" onerror="this.style.display='none';this.parentElement.querySelector('.rpfb').style.display='flex';this.parentElement.style.background='var(--w200)'" alt="Ratna Hotel"><div class="rpfb" style="background:var(--w200)"><span style="font-size:28px">🍛</span>Ratna Hotel</div><div class="rpnb">RATNA HOTEL</div><div class="rppb" style="background:var(--rose)">PED 4.6</div></div>
+      <div class="rpbody"><div class="rptitle">Ratna Hotel</div><div class="rploc">Warangal · Mid-range South Indian & Andhra</div><div class="rptags"><span class="rptag" style="background:var(--roselt);color:var(--rose)">Most elastic</span><span class="rptag" style="background:var(--w200);color:var(--ink3)">130→250 orders</span></div><div class="rpnote">Highest legitimate PED at 4.615. A 20% discount nearly doubled daily orders. Owner strategically uses promotions on slow weekdays to smooth demand.</div></div>
+    </div>
+    <div class="rpcard">
+      <div class="rpimg"><img src="https://b.zmtcdn.com/data/pictures/chains/5/20764455/46b3d46c35a3fe3f4da54a12f1be49d9.jpg" onerror="this.style.display='none';this.parentElement.querySelector('.rpfb').style.display='flex'" alt="Aroma Fine Dine"><div class="rpfb"><span style="font-size:28px">🍽️</span>Aroma Fine Dine</div><div class="rpnb">AROMA FINE DINE</div><div class="rppb" style="background:var(--s500)">PED 2.7</div></div>
+      <div class="rpbody"><div class="rptitle">Aroma Fine Dine</div><div class="rploc">Hanamkonda, Warangal · Multi-cuisine</div><div class="rptags"><span class="rptag" style="background:var(--s100);color:var(--s600)">High elastic</span><span class="rptag" style="background:var(--sagelt);color:var(--sage)">AOV +37.5%</span></div><div class="rpnote">Combo deals drove significant basket size increase — Thaler's mental accounting: customers felt licensed to spend more after perceiving savings.</div></div>
+    </div>
+  </div>
+  <h2 class="sec2">Full data — all 8 restaurants · click any row</h2>
+  <div style="overflow-x:auto"><table class="rtable"><thead><tr><th>Restaurant</th><th>Normal/day</th><th>Discount/day</th><th>%ΔQd</th><th>Discount %</th><th>PED</th></tr></thead><tbody id="rtbody"></tbody></table></div>
+  <div style="margin-top:2rem;display:flex;gap:10px">
+    <button onclick="goTo('survey')" style="background:transparent;color:var(--s600);border:1px solid var(--bd2);padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">← Survey Results</button>
+    <button onclick="goTo('chi')"    style="background:var(--s700);color:#fff;border:none;padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">Next: Chi-Square →</button>
+  </div>
+</div>
+</div>
+
+<!-- CHI-SQUARE -->
+<div class="view" id="v-chi">
+<div class="inner">
+  <div class="pg-eye">Section 07 · Step-by-step</div>
+  <h1 class="pg-title">Chi-Square Statistical Testing</h1>
+  <p class="pg-lead">Two tests examining whether demographic variables predict discount responsiveness. Click each step to walk through the mathematics and interpretation in full.</p>
+  <div id="chi-wrap"></div>
+  <div class="co"><strong>Overall interpretation</strong>Occupation determines structural vulnerability to discounts (p=0.000022). Income shapes how someone responds but not whether they respond — Swiggy's urgency architecture activates the response threshold across all income levels regardless of financial need.</div>
+  <div style="margin-top:2rem;display:flex;gap:10px">
+    <button onclick="goTo('rest')" style="background:transparent;color:var(--s600);border:1px solid var(--bd2);padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">← Restaurants</button>
+    <button onclick="goTo('conc')" style="background:var(--s700);color:#fff;border:none;padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">Next: Conclusion →</button>
+  </div>
+</div>
+</div>
+
+<!-- CONCLUSION -->
+<div class="view" id="v-conc">
+<div class="inner">
+  <div class="pg-eye">Section 08 · Key Findings</div>
+  <h1 class="pg-title">Conclusion</h1>
+  <p class="pg-lead">Limited-time offers affect purchasing behavior in Warangal primarily by exploiting psychological mechanisms — not by making food delivery genuinely more affordable.</p>
+  <div class="concbanner">
+    <h2>"The offer is not the reason people order.<br>The fear of missing the offer is."</h2>
+    <p>Swiggy's limited-time offers work not because they make food more affordable, but because they exploit behavioral architecture — anchoring, loss aversion, present bias, and urgency framing. This fundamentally challenges the assumption that price reductions drive demand through rational calculation.</p>
+  </div>
+  <div class="fgrid">
+    <div class="fcard"><div class="fn" style="color:var(--s500)">2.14</div><div class="fd">Overall PED — elastic demand confirmed across all Warangal segments. Every 1% price reduction generates 2.14% more orders.</div></div>
+    <div class="fcard"><div class="fn" style="color:var(--gold)">3.47</div><div class="fd">Student PED — hyper-elastic. Budget constraints mean discounts remove the only ordering barrier: cost itself.</div></div>
+    <div class="fcard"><div class="fn" style="color:var(--sage)">55.3%</div><div class="fd">ISR rate — over half of consumers restructure when they order to align with discount windows. Behavioral architecture, not price sensitivity.</div></div>
+    <div class="fcard"><div class="fn" style="color:var(--rose)">p&lt;0.001</div><div class="fd">Chi-square Test-1 confirms occupation predicts discount responsiveness with extraordinary statistical certainty (p=0.000022).</div></div>
+  </div>
+  <div class="bigq">"Students respond because discounts make food delivery cost-effective. Employed consumers respond because Swiggy's urgency architecture — countdown timers, flash banners, scarcity signals — activates loss aversion that has nothing to do with financial need."</div>
+  <div class="prose">
+    <p>The dividing factor between discount responders and non-responders is not income — it is cognitive resistance to framing. The chi-square results confirm this: income does not predict whether someone responds (p=0.124), but occupation does. The student-employed elasticity gap (PED 3.47 vs 1.54) is structural, not statistical noise.</p>
+    <p>The ISR of 55.26% is the clearest evidence of the behavioral effect — consumers are not just ordering more during discount periods, they are restructuring when they order around those periods. That is behavioral architecture working exactly as it was engineered to work.</p>
+    <p>In answering the research question: limited-time offers affect consumer purchasing behavior in Warangal primarily by exploiting psychological mechanisms rather than by making food delivery genuinely more affordable. The fear of missing the offer is the product Swiggy is selling.</p>
+  </div>
+  <div style="margin-top:2rem">
+    <button onclick="goTo('chi')" style="background:transparent;color:var(--s600);border:1px solid var(--bd2);padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif">← Chi-Square</button>
+  </div>
+</div>
+</div>
+
+</div><!-- /app -->
+
+<footer>
+  <div class="ft-brand">Swiggy LTO Consumer Behavior Study · Warangal</div>
+  <div class="ft-meta">IB Economics Extended Essay · n=114 · 8 restaurant interviews · PED · YED · ISR · AOV · Chi-Square</div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════
+   ROUTING — completely separate from CSS classes
+   Views use data-vid attribute, not class names
+═══════════════════════════════════════════ */
+var VIEWS = {
+  home:   'v-home',
+  intro:  'v-intro',
+  method: 'v-method',
+  ped:    'v-ped',
+  yed:    'v-yed',
+  survey: 'v-survey',
+  rest:   'v-rest',
+  chi:    'v-chi',
+  conc:   'v-conc'
+};
+var TABS = ['home','intro','method','ped','yed','survey','rest','chi','conc'];
+var current = 'home';
+
+function goTo(id) {
+  /* hide all views */
+  Object.values(VIEWS).forEach(function(vid) {
+    var el = document.getElementById(vid);
+    if (el) { el.style.display = 'none'; }
+  });
+  /* deactivate all tabs */
+  TABS.forEach(function(t) {
+    var tb = document.getElementById('tab-' + t);
+    if (tb) tb.classList.remove('on');
+  });
+  /* show target view */
+  var target = document.getElementById(VIEWS[id]);
+  if (target) {
+    target.style.display = 'block';
+    target.style.animation = 'none';
+    target.offsetHeight; /* reflow */
+    target.style.animation = 'fi .28s ease';
+  }
+  /* activate tab */
+  var tab = document.getElementById('tab-' + id);
+  if (tab) tab.classList.add('on');
+  current = id;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Init — hide all except home using inline style (bypasses CSS class issues) */
+window.addEventListener('DOMContentLoaded', function() {
+  Object.keys(VIEWS).forEach(function(id) {
+    var el = document.getElementById(VIEWS[id]);
+    if (el) el.style.display = (id === 'home') ? 'block' : 'none';
+  });
+});
+
+function toggleMob() {
+  var mn = document.getElementById('mobnav');
+  mn.style.display = mn.style.display === 'flex' ? 'none' : 'flex';
+}
+
+/* ── COUNTERS ── */
+setTimeout(function() {
+  document.querySelectorAll('[data-to]').forEach(function(el) {
+    var to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec||0), sfx = el.dataset.sfx||'';
+    var c = 0;
+    var t = setInterval(function() {
+      c = Math.min(c + to/70, to);
+      el.textContent = c.toFixed(dec) + sfx;
+      if (c >= to) clearInterval(t);
+    }, 16);
+  });
+}, 500);
+
+/* ── PED SEGMENTS ── */
+var segs = [
+  { id:'overall', val:'2.14', nm:'Overall PED', vc:'var(--s300)',
+    html:'<strong>Overall PED = 2.140 — elastic demand confirmed</strong><br><br>Every 1% price reduction generates 2.14% more orders. Calculated as 53.5% (who increased orders) ÷ 25% (standardised price change). All segments exceed 1 — elastic demand confirmed throughout Warangal. Swiggy operates as a discretionary purchase in this market despite food being a basic necessity.' },
+  { id:'student', val:'3.47', nm:'Students', vc:'var(--goldmd)',
+    html:'<strong>Student PED = 3.467 — hyper-elastic</strong><br><br>86.7% of students increased ordering (n=30). Tight monthly allowances mean discounts remove the only barrier: cost. Students operate under Kahneman\'s System-1 — discounts trigger immediate action without deliberation. Chi-square (p=0.000022) confirms this gap is structural, not sampling noise.' },
+  { id:'employed', val:'1.54', nm:'Employed', vc:'var(--s400)',
+    html:'<strong>Employed PED = 1.543</strong><br><br>Only 38.6% of employed respondents increased orders. Higher disposable income reduces the perceived value of a ₹70 saving on ₹300. PED still exceeds 1 — employed consumers respond, but through Swiggy\'s urgency architecture triggering loss aversion rather than budget relief.' },
+  { id:'nonstud', val:'1.67', nm:'Non-students', vc:'#b8a484',
+    html:'<strong>Non-student PED = 1.667</strong><br><br>Composite non-student category shows intermediate elasticity. Mixed income constraints produce mixed responsiveness. The chi-square test (χ²=17.99, p=0.000022) confirms the student vs non-student gap is genuine — not a sampling artefact.' }
+];
+var actSeg = null;
+function buildSegs() {
+  var g = document.getElementById('sgrid');
+  segs.forEach(function(s) {
+    var d = document.createElement('div');
+    d.className = 'sc';
+    d.id = 'sc-' + s.id;
+    d.innerHTML = '<div class="sc-v" style="color:'+s.vc+'">'+s.val+'</div><div class="sc-lbl">'+s.nm+'</div>';
+    d.onclick = function() { toggleSeg(s.id); };
+    g.appendChild(d);
+  });
+}
+function toggleSeg(id) {
+  var p = document.getElementById('sc-panel'), s = segs.find(function(x){return x.id===id;});
+  if (actSeg === id) {
+    p.classList.remove('on'); p.innerHTML = '';
+    document.getElementById('sc-'+id).classList.remove('on');
+    actSeg = null; return;
+  }
+  if (actSeg) document.getElementById('sc-'+actSeg).classList.remove('on');
+  actSeg = id;
+  document.getElementById('sc-'+id).classList.add('on');
+  p.innerHTML = s.html; p.classList.add('on');
+}
+buildSegs();
+
+/* ── PED BARS ── */
+var rests = [
+  {nm:'Ratna Hotel',n:130,d:250,chg:92.3,dp:20,ped:4.615,col:'var(--rose)',
+   det:'Highest legitimate PED. 20% discount nearly doubled daily orders from 130 to 250. Broad mid-range appeal means high price sensitivity. Owner uses promotions strategically on slow weekdays to smooth weekly demand. AOV also increased as customers added items during discount windows.'},
+  {nm:'Aroma',n:45,d:75,chg:66.7,dp:25,ped:2.667,col:'var(--s500)',
+   det:'Customers added supplementary items (naan, curry, desserts) producing a 37.5% AOV increase alongside the 66.7% volume increase. Basket size effect: Thaler\'s mental accounting — consumers perceiving savings feel licensed to expand their basket. Total revenue impact was higher than the volume figure alone suggests.'},
+  {nm:'President Dhaba',n:30,d:50,chg:66.7,dp:30,ped:2.22,col:'var(--s500)',
+   det:'30% discount produced 66.7% more orders. Discount periods attracted new customers who had not previously ordered online — a customer acquisition function beyond demand stimulation. AOV increased 66.67% as first-time customers ordered full meals. Owner raised concerns about commission rates compressing net profitability.'},
+  {nm:'Skyla',n:32.5,d:60,chg:84.6,dp:40,ped:2.115,col:'var(--gold)',
+   det:'Required a substantial 40% discount for 84.6% more orders — high promotional cost. At 40% off plus Swiggy\'s commission, Skyla operates at near-zero margin during promotions. Owner treats this as customer retention and brand-building rather than a revenue strategy.'},
+  {nm:'Palamuru Grill',n:80,d:88,chg:10,dp:10,ped:1.0,col:'var(--s400)',
+   det:'Established brand with loyal base less responsive to marginal discounts. Critical finding: Swiggy prices exceed restaurant prices due to commission rates — information asymmetry. Consumers who discover this reset their reference price, reducing perceived value of future offers.'},
+  {nm:'Ashoka',n:25,d:27,chg:8,dp:25,ped:0.4,col:'var(--s400)',
+   det:'Near-inelastic PED reflects a 40+ year legacy brand. Regular customers use Ashoka regardless of discounts. Thaler\'s reference price: for establishments that rarely discount, the original price remains the psychological norm — no anchoring effect operates.'},
+  {nm:'Fruit Bae',n:30,d:45,chg:25,dp:30,ped:0.83,col:'var(--sage)',
+   det:'Relatively inelastic despite a 30% discount. Their niche (fresh fruit beverages/desserts) attracts health-conscious consumers who prioritize quality over price. This segment exhibits more System-2 deliberate decision making rather than impulsive urgency response.'},
+  {nm:'Navaruchulu ⚠',n:7.5,d:40,chg:433,dp:30,ped:14.44,col:'#b8a484',
+   det:'⚠ Outlier — excluded from comparative analysis. PED of 14.44 caused by an unusually low baseline of 7.5 daily orders (recently joined Swiggy). A small absolute increase produces an enormous percentage change from near-zero baseline. Retained for transparency only.'}
+];
+var openPed = null;
+function buildPEDBars() {
+  var c = document.getElementById('ped-bars');
+  rests.forEach(function(r, i) {
+    var pct = Math.min((r.ped/5)*100, 100);
+    var cb = r.ped>=2 ? 'var(--roselt)' : r.ped>=1 ? 'var(--goldlt)' : 'var(--s100)';
+    var cc = r.ped>=2 ? 'var(--rose)' : r.ped>=1 ? 'var(--gold)' : 'var(--s600)';
+    c.innerHTML += '<div class="prow" id="pr-'+i+'" onclick="togglePed('+i+')">'
+      +'<div class="prow-n">'+r.nm+'</div>'
+      +'<div class="prow-bw"><div class="prow-bf" style="width:'+pct+'%;background:'+r.col+'"><span class="prow-bn">'+r.ped.toFixed(2)+'</span></div></div>'
+      +'<span class="prow-chip" style="background:'+cb+';color:'+cc+'">'+r.ped.toFixed(2)+'</span>'
+      +'</div>'
+      +'<div class="pdet" id="pd-'+i+'">'+r.det+'</div>';
+  });
+}
+function togglePed(i) {
+  var det = document.getElementById('pd-'+i), row = document.getElementById('pr-'+i);
+  var was = det.classList.contains('on');
+  document.querySelectorAll('.pdet').forEach(function(d){d.classList.remove('on');});
+  document.querySelectorAll('.prow').forEach(function(r){r.classList.remove('on');});
+  if (!was) { det.classList.add('on'); row.classList.add('on'); }
+}
+buildPEDBars();
+
+/* ── YED ── */
+var yeds = [
+  {id:'b1',val:'−0.09',rng:'₹10k → ₹35k',type:'neg',vc:'var(--rose)',
+   html:'<strong style="color:var(--rose)">₹10k–₹35k: YED = −0.09</strong><br><br>As income rises from ₹10k to ₹35k, discount responsiveness slightly decreases. The lowest income bracket already has near-universal responsiveness — a ceiling effect. The marginal income increase provides just enough relief to reduce urgency slightly. Simon\'s bounded rationality: these consumers satisfice by taking every available discount.'},
+  {id:'b2',val:'−0.18',rng:'₹35k → ₹75k',type:'neg',vc:'var(--rose)',
+   html:'<strong style="color:var(--rose)">₹35k–₹75k: YED = −0.183 — deepest negative</strong><br><br>A 114.3% income increase produces only an 18.3% decrease in discount sensitivity. Mid-career employed consumers transitioning from budget-constrained to financially comfortable. As disposable income rises, the perceived value of a ₹70 saving on ₹300 shrinks relative to total expenditure. Law of diminishing marginal utility.'},
+  {id:'b3',val:'+0.46',rng:'₹75k → ₹1.5L',type:'pos',vc:'var(--s600)',
+   html:'<strong style="color:var(--s600)">₹75k–₹1.5L: YED = +0.463 — the reversal</strong><br><br>This bracket reverses the negative trend. Higher-income consumers begin responding more — not because they need savings, but because Swiggy\'s framing triggers behavioral response. Perceived scarcity of limited-time offers activates loss aversion regardless of financial need. Kahneman\'s System-1 overrides rational dismissal.'},
+  {id:'b4',val:'+0.54',rng:'₹1.5L → ₹2.5L',type:'pos',vc:'var(--s600)',
+   html:'<strong style="color:var(--s600)">₹1.5L–₹2.5L: YED = +0.539 — FOMO dominates</strong><br><br>The highest income bracket shows the strongest positive YED. A household earning ₹2.5L/month does not need a ₹70 saving — yet 76.5% reported increased ordering during discount periods. The purest demonstration of behavioral economics overriding neoclassical theory. Thaler & Shefrin (1981): consumers seek immediate gratification regardless of objective monetary equivalence.'}
+];
+var actYed = null;
+function buildYed() {
+  var g = document.getElementById('ygrid');
+  yeds.forEach(function(y) {
+    var d = document.createElement('div');
+    d.className = 'ybkt ' + y.type;
+    d.id = 'yb-' + y.id;
+    d.innerHTML = '<div class="ybkt-v" style="color:'+y.vc+'">'+y.val+'</div><div class="ybkt-r">'+y.rng+'</div><span class="ybkt-b '+y.type+'">'+(y.type==='neg'?'Negative':'Positive')+'</span>';
+    d.onclick = function() { toggleYed(y.id); };
+    g.appendChild(d);
+  });
+}
+function toggleYed(id) {
+  var p = document.getElementById('ypanel'), y = yeds.find(function(x){return x.id===id;});
+  if (actYed === id) {
+    p.classList.remove('on'); p.innerHTML = '';
+    document.getElementById('yb-'+id).classList.remove('on');
+    actYed = null; return;
+  }
+  if (actYed) document.getElementById('yb-'+actYed).classList.remove('on');
+  actYed = id;
+  document.getElementById('yb-'+id).classList.add('on');
+  p.innerHTML = y.html; p.classList.add('on');
+}
+buildYed();
+
+/* ── SURVEY ── */
+var surveys = [
+  {q:'What factors affect your decision to order from Swiggy?',
+   analysis:'Discount offers dominate at 47.4% — nearly double the next factor. Price mechanisms outweigh quality indicators in Warangal. The 20.2% citing reviews reflects loss aversion: consumers check reviews more carefully when discounts lower the perceived risk of trying something new.',
+   slices:[
+    {l:'Discounts/Offers',v:47.4,c:'var(--s500)',det:'Nearly half of respondents cite discounts as the primary trigger — confirming price mechanisms dominate quality. Consistent with a price-elastic consumer base and the behavioral prediction that immediate financial incentives override quality-based deliberation.'},
+    {l:'Variety of cuisine',v:22.8,c:'var(--gold)',det:'Variety represents a basic availability threshold. Once minimum variety is met, price becomes decisive. Simon\'s satisficing: consumers seek "good enough" variety, then optimise for price.'},
+    {l:'Customer reviews',v:20.2,c:'var(--sage)',det:'Reviews reflect loss aversion — consumers invest more effort in checking reviews when a discount reduces the financial risk of trying something new. The discount lowers cost, making due-diligence rational.'},
+    {l:'User interface',v:9.6,c:'var(--rose)',det:'Only 9.6% cite UX — when a sufficiently attractive discount is present, consumers tolerate app friction. Interface functions as a hygiene factor, not a motivator.'}
+  ]},
+  {q:'Did you increase orders when Swiggy ran limited-time offers?',
+   analysis:'The 53.5%/46.5% split illustrates Kahneman\'s dual-process theory. System-1 consumers respond impulsively; System-2 deliberate thinkers resist. The non-responding 46.5% is predominantly employed — ₹70 savings do not justify altering established patterns.',
+   slices:[
+    {l:'Yes — increased orders',v:53.5,c:'var(--s500)',det:'Confirms elastic behavior and validates the core hypothesis. Two mechanisms: students responding to genuine budget relief, and employed consumers responding to urgency framing and loss aversion.'},
+    {l:'No — unaffected',v:46.5,c:'#b8a484',det:'81.1% of non-responding segment is employed — consistent with higher disposable income reducing discount sensitivity. These are Kahneman\'s System-2 decision makers: slow, deliberate, economically rational.'}
+  ]},
+  {q:'Which offer types most influence your decision?',
+   analysis:'Hierarchy reflects Thaler & Shefrin\'s (1981) doer model — consumers seek instant gratification. Cashback lags because it is a deferred reward, failing to trigger System-1. Immediate visible savings dominate regardless of objective monetary equivalence.',
+   slices:[
+    {l:'Percentage discount',v:66,c:'var(--s500)',raw:true,det:'"30% off" activates anchoring — consumers compare discounted vs original, making the original feel inflated. Triggers loss aversion: not using the discount feels like leaving money on the table.'},
+    {l:'Free delivery',v:59,c:'var(--s400)',raw:true,det:'Delivery fee is perceived as a separate unjustified cost. Removing it feels like a pure gain with no trade-off, making it highly effective even when its monetary value may be lower than a percentage discount.'},
+    {l:'BOGO',v:47,c:'var(--gold)',raw:true,det:'Creates identical psychological perception to "half price" through framing. Receiving a second item "free" activates the same loss aversion as percentage discounts.'},
+    {l:'Combo deals',v:41,c:'var(--sage)',raw:true,det:'Triggers the basket size effect — consumers perceiving savings feel licensed to spend more overall. Thaler\'s mental accounting theory.'},
+    {l:'Cashback',v:25,c:'var(--rose)',raw:true,det:'Ranks last despite potentially higher monetary value. Present bias: the reward is deferred, failing to trigger the immediate gratification mechanism. System-1 requires immediate reward to act.'}
+  ]},
+  {q:'How likely to delay or advance an order for an upcoming offer?',
+   analysis:'The combined 55.8% (somewhat + very likely) is the basis for the ISR of 55.26%. Consumers restructure when they order around promotional windows — demonstrating that limited-time offers affect not just whether people order but when.',
+   slices:[
+    {l:'Somewhat likely',v:47.8,c:'var(--s400)',det:'Moderate intertemporal substitution — consumers willing to shift by a day or two but not dramatically restructure habits. Discounts create mild planning behavior.'},
+    {l:'Not likely',v:44.2,c:'#d4c4a8',det:'Resist intertemporal substitution — System-2 decision makers whose established habits are resistant to promotional timing manipulation.'},
+    {l:'Very likely',v:8.0,c:'var(--gold)',det:'The most behaviorally vulnerable — likely students with flexible schedules. High present bias combined with high price sensitivity.'}
+  ]},
+  {q:'Have you switched platforms for a better discount?',
+   analysis:'67.5% platform switching demonstrates that while session-level decisions may be System-1, consumers are System-2 strategic actors at the market level — creating competitive discount pressure between Swiggy and Zomato.',
+   slices:[
+    {l:'Yes — switched',v:67.5,c:'var(--s500)',det:'Two-thirds switched platforms for better discounts. Session-level impulsive purchasing coexists with market-level rational comparison shopping — a competitive arms race.'},
+    {l:'No — stayed on Swiggy',v:32.5,c:'#b8a484',det:'32.5% brand loyalty despite better competing offers — these consumers value platform familiarity and established restaurant relationships over marginal discount differences.'}
+  ]},
+  {q:'Have you tried a new restaurant because of a time-limited deal?',
+   analysis:'61.9% tried new restaurants via limited-time deals — demonstrating Swiggy\'s promotional system functions as a customer discovery mechanism for restaurants, not just a demand stimulator.',
+   slices:[
+    {l:'Yes — discovered new',v:61.9,c:'var(--s500)',det:'For restaurants like Navaruchulu, Swiggy promotions serve as a paid discovery channel. Time-limited framing creates a low-risk reason to try something unfamiliar — loss aversion works in reverse here.'},
+    {l:'No — stuck to known',v:38.1,c:'#b8a484',det:'38.1% remain conservative — value certainty (known quality) over exploration even at a lower price. Potential downside of a bad meal exceeds the financial benefit of the discount.'}
+  ]}
+];
+
+function buildSurvey() {
+  var c = document.getElementById('survey-wrap');
+  surveys.forEach(function(s, qi) {
+    var maxV = Math.max.apply(null, s.slices.map(function(x){return x.v;}));
+    var bars = s.slices.map(function(sl, si) {
+      var pct = sl.raw ? (sl.v/maxV)*100 : sl.v;
+      return '<div class="sqslice" id="ssl-'+qi+'-'+si+'" onclick="toggleSlice('+qi+','+si+',event)">'
+        +'<span class="sqslice-l">'+sl.l+'</span>'
+        +'<div class="sqbw"><div class="sqbf" style="width:'+pct+'%;background:'+sl.c+'"></div></div>'
+        +'<span class="sqpct" style="color:'+sl.c+'">'+(sl.raw?sl.v+' sel':sl.v+'%')+'</span>'
+        +'<div class="sqdet">'+sl.det+'</div>'
+        +'</div>';
+    }).join('');
+    c.innerHTML += '<div class="sqcard" id="sqc-'+qi+'">'
+      +'<div class="sqhead" onclick="toggleSQ('+qi+')">'
+      +'<div class="sqq">'+s.q+'</div>'
+      +'<div class="sqtog">+</div>'
+      +'</div>'
+      +'<div class="sqchart"><div class="sqslices">'+bars+'</div></div>'
+      +'<div class="sqhint">↑ Click to open · then click any bar for the behavioral explanation</div>'
+      +'<div class="sqanalysis">'+s.analysis+'</div>'
+      +'</div>';
+  });
+}
+
+function toggleSQ(qi) {
+  document.getElementById('sqc-'+qi).classList.toggle('on');
+}
+function toggleSlice(qi, si, e) {
+  e.stopPropagation();
+  var card = document.getElementById('sqc-'+qi);
+  if (!card.classList.contains('on')) card.classList.add('on');
+  var sl = document.getElementById('ssl-'+qi+'-'+si);
+  var was = sl.classList.contains('on');
+  card.querySelectorAll('.sqslice').forEach(function(s){s.classList.remove('on');});
+  if (!was) sl.classList.add('on');
+}
+buildSurvey();
+
+/* ── RESTAURANT TABLE ── */
+function buildRests() {
+  var tb = document.getElementById('rtbody');
+  rests.forEach(function(r, i) {
+    var cb = r.ped>=2 ? 'var(--roselt)' : r.ped>=1 ? 'var(--goldlt)' : 'var(--s100)';
+    var cc = r.ped>=2 ? 'var(--rose)' : r.ped>=1 ? 'var(--gold)' : 'var(--s600)';
+    tb.innerHTML += '<tr class="dr" id="rr-'+i+'" onclick="toggleRest('+i+')">'
+      +'<td><strong>'+r.nm+'</strong></td><td>'+r.n+'</td><td>'+r.d+'</td>'
+      +'<td style="color:'+r.col+';font-family:\'JetBrains Mono\',monospace;font-weight:600">'+r.chg+'%</td>'
+      +'<td>'+r.dp+'%</td>'
+      +'<td><span style="background:'+cb+';color:'+cc+';font-family:\'JetBrains Mono\',monospace;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px">'+r.ped.toFixed(2)+'</span></td>'
+      +'</tr>'
+      +'<tr class="rdetrow" id="rd-'+i+'"><td class="rdetcell" colspan="6"><div class="rdetinner">'+r.det+'</div></td></tr>';
+  });
+}
+var openRest = null;
+function toggleRest(i) {
+  if (openRest !== null && openRest !== i) {
+    document.getElementById('rd-'+openRest).classList.remove('on');
+    document.getElementById('rr-'+openRest).classList.remove('on');
+  }
+  var det = document.getElementById('rd-'+i), row = document.getElementById('rr-'+i);
+  var was = det.classList.contains('on');
+  det.classList.toggle('on', !was);
+  row.classList.toggle('on', !was);
+  openRest = was ? null : i;
+}
+buildRests();
+
+/* ── CHI-SQUARE ── */
+var chis = [
+  {num:'01',title:'What are we testing?',col:'var(--s600)',bg:'var(--s100)',badge:'Setup',
+   body:'Chi-square tests examine whether two categorical variables are independent.<br><br><strong>Test 1:</strong> Is occupation (student vs non-student) independent of discount responsiveness?<br><strong>Test 2:</strong> Is income bracket independent of discount responsiveness?<br><br>Null hypothesis for both: no statistically significant association exists. Significance level: α = 0.05.<div class="chiform">χ² = Σ [ (Observed − Expected)² / Expected ]</div>'},
+  {num:'02',title:'Test 1 — Occupation vs discount responsiveness',col:'var(--rose)',bg:'var(--roselt)',badge:'Reject H₀',
+   body:'Observed: 26/30 students responded (86.7%) · 27/70 employed responded (38.6%)<div class="chiform">χ² = 17.99 &nbsp;|&nbsp; df = 1 &nbsp;|&nbsp; p = 0.000022 &nbsp;|&nbsp; Critical value = 3.841</div>Since p = 0.000022 ≪ α = 0.05, we <strong>reject the null hypothesis</strong>. Occupation is a statistically significant predictor of discount responsiveness. The student-employed gap (PED 3.47 vs 1.54) is a genuine structural difference. Particularly robust: students are only 26.3% of the sample, making significance harder to achieve.<span class="verdict vrej">✓ Reject H₀ — p = 0.000022</span>'},
+  {num:'03',title:'Test 2 — Income vs discount responsiveness',col:'var(--gold)',bg:'var(--goldlt)',badge:'Fail to reject H₀',
+   body:'Income divided into 5 brackets. Tests whether income bracket alone predicts discount response.<div class="chiform">χ² = 7.226 &nbsp;|&nbsp; df = 4 &nbsp;|&nbsp; p = 0.1244 &nbsp;|&nbsp; Critical value = 9.488</div>Since p = 0.1244 > α = 0.05, we <strong>fail to reject the null hypothesis</strong>. Income alone does not statistically predict whether a consumer responds to discounts.<span class="verdict vfail">✗ Fail to reject H₀ — p = 0.1244</span>'},
+  {num:'04',title:'What does Test 2 actually mean?',col:'var(--sage)',bg:'var(--sagelt)',badge:'Interpretation',
+   body:'Failing to reject H₀ in Test 2 does <strong>not</strong> mean income is irrelevant. The U-shaped YED pattern proves income shapes the mechanism of discount response. What income does not determine is the threshold — whether a consumer responds at all. That threshold is psychologically activated by Swiggy\'s urgency architecture regardless of income level.<br><br><strong>Key contrast:</strong> occupation determines structural vulnerability; Swiggy\'s design eliminates rational resistance across all income levels.'}
+];
+function buildChi() {
+  var c = document.getElementById('chi-wrap');
+  chis.forEach(function(s, i) {
+    c.innerHTML += '<div class="chiitem" id="ci-'+i+'">'
+      +'<div class="chihead" onclick="toggleChi('+i+')">'
+      +'<div class="chileft">'
+      +'<div class="chinum" style="background:'+s.bg+';color:'+s.col+'">'+s.num+'</div>'
+      +'<div class="chititle">'+s.title+'</div>'
+      +'</div>'
+      +'<div style="display:flex;align-items:center;gap:8px">'
+      +'<span class="chibadge" style="background:'+s.bg+';color:'+s.col+'">'+s.badge+'</span>'
+      +'<span class="chichev">▼</span>'
+      +'</div>'
+      +'</div>'
+      +'<div class="chibody">'+s.body+'</div>'
+      +'</div>';
+  });
+  document.getElementById('ci-0').classList.add('on');
+}
+function toggleChi(i) { document.getElementById('ci-'+i).classList.toggle('on'); }
+buildChi();
+</script>
+</body>
+</html>
